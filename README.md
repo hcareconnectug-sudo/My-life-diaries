@@ -1,6 +1,6 @@
 # My life diaries frontend starter
 
-A patient-facing prototype for HIV Care Connect.
+A system for HIV Care Connect.
 
 
 ## Files
@@ -8,7 +8,6 @@ A patient-facing prototype for HIV Care Connect.
 - `css/styles.css` — responsive visual design
 - `js/app.js` — navigation and demo interactions
 - `js/config.js` — placeholder for Supabase project URL and public anon/publishable key
-- superbase (https://dbdyrrokayvanracowoq.supabase.co/rest/v1/)
 
 ## Current prototype features
 - Responsive patient dashboard and navigation
