@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087f8c">
+  <title>My life diaries | Your health, connected</title>
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div class="auth-brand">My life diaries <span>+</span></div>
+    <p class="eyebrow">YOUR HEALTH, CONNECTED</p>
+    <h1 id="authTitle">Welcome back</h1>
+    <p class="muted" id="authDescription">
+      Sign in to access your personal care space.
+    </p>
+
+    <div class="auth-tabs">
+      <button type="button" id="loginTab" class="auth-tab active">Login</button>
+      <button type="button" id="registerTab" class="auth-tab">Create account</button>
+    </div>
+
+    <form id="authForm" class="form-stack">
+      <label id="fullNameField" hidden>
+        Full name
+        <input id="authFullName" type="text" autocomplete="name">
+      </label>
+
+      <label>
+        Email address
+        <input id="authEmail" type="email" autocomplete="email" required>
+      </label>
+
+      <label>
+        Password
+        <input id="authPassword" type="password"
+          autocomplete="current-password" minlength="8" required>
+      </label>
+
+      <button class="button button-primary" id="authSubmit" type="submit">
+        Sign in
+      </button>
+
+      <p id="authFeedback" class="form-feedback" role="status"></p>
+    </form>
+
+    <p class="auth-privacy">
+      Your account is private. Never share your password with anyone.
+    </p>
+  </div>
+</div>
+
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="My life diaries home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27s-11-6.8-11-14a6.3 6.3 0 0 1 11-4.2A6.3 6.3 0 0 1 27 13c0 7.2-11 14-11 14Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 11v10M11 16h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <span><strong>My life diaries</strong><small>Health, connected to you.</small></span>
+      </a>
+      <div class="sidebar-label">YOUR SPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-link active" data-view="home"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-link" data-view="medication"><span class="nav-icon">✚</span>My medication</button>
+        <button class="nav-link" data-view="appointments"><span class="nav-icon">▦</span>Appointments</button>
+        <button class="nav-link" data-view="insights"><span class="nav-icon">✧</span>Health insights</button>
+        <button class="nav-link" data-view="facilities"><span class="nav-icon">⌖</span>Find care</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-icon">♢</span><div><strong>Your privacy matters</strong><p>Your health information belongs to you.</p></div></div>
+        <button class="nav-link" data-view="settings"><span class="nav-icon">⚙</span>Settings & accessibility</button>
+        <div class="profile-mini"><div class="avatar">P</div><div><strong>Patient account</strong><small>Personal space</small></div><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuButton" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Your space <span>/</span> <strong id="pageName">Overview</strong></div>
+        <div class="top-actions"><span class="connection"><i></i><span id="connectionText">You're online</span></span><button class="icon-button" id="accessibilityQuick" aria-label="Accessibility settings">◉</button><button class="icon-button notification-button" aria-label="Notifications">♧<b></b></button></div>
+      </header>
+
+      <section class="page active-page" id="home">
+        <div class="welcome-row"><div><p class="eyebrow">FRIDAY, 11 DECEMBER 2026</p><h1>Good evening<span class="teal">.</span></h1><p class="muted">A little progress every day matters. Here's your health overview.</p></div><div class="welcome-mark">✦</div></div>
+        <div class="hero-card">
+          <div class="hero-copy"><span class="hero-kicker">YOUR DAILY CHECK-IN</span><h2>Small steps.<br>Stronger days.</h2><p>Keep your routine on track, one day at a time. Your care journey is personal, and we're here to support it.</p><button class="button button-light" data-go="medication">View my routine <span>→</span></button></div>
+          <div class="hero-art" aria-hidden="true"><div class="art-circle circle-one"></div><div class="art-circle circle-two"></div><div class="art-cross">＋</div><div class="art-heart">♡</div></div>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Your care overview</h2></div><span class="date-chip">Today · 11 Dec</span></div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon mint">✚</span><span class="status-dot"></span></div><p class="stat-label">Medication routine</p><h3>On track</h3><p class="stat-note">Your schedule is ready</p></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon peach">▦</span><span class="tiny-tag">UPCOMING</span></div><p class="stat-label">Next appointment</p><h3>Not added yet</h3><p class="stat-note">Add a date when confirmed</p></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon lavender">◷</span><span class="tiny-tag">PERSONAL</span></div><p class="stat-label">Medication supply</p><h3>Not set up</h3><p class="stat-note">Add your supply details</p></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel routine-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR ROUTINE</p><h2>Today's medication</h2></div><button class="text-button" data-go="medication">Manage <span>→</span></button></div><div class="empty-state"><div class="empty-icon">✚</div><div><strong>Your schedule will appear here</strong><p>Add the instructions provided by your healthcare professional to start tracking your routine.</p></div><button class="button button-primary" data-go="medication">Set up medication</button></div></article>
+          <article class="panel appointment-panel"><div class="panel-heading"><div><p class="eyebrow">STAY CONNECTED</p><h2>Appointments</h2></div><span class="panel-icon">▦</span></div><div class="appointment-empty"><div class="calendar-art"><span>DEC</span><strong>—</strong><small>DATE</small></div><div><strong>No appointment added</strong><p>Keep your next clinic visit in one easy-to-find place.</p><button class="text-button" data-go="appointments">Add appointment →</button></div></div></article>
+        </div>
+        <div class="bottom-note"><span>♢</span><p><strong>Private by design.</strong> Use a discreet notification message if your phone may be seen by others. You control what appears on your screen.</p></div>
+      </section>
+
+      <section class="page" id="medication">
+        <div class="page-intro"><p class="eyebrow">TREATMENT SUPPORT</p><h1>My medication</h1><p class="muted">Keep track of the medication information and schedule given to you by your healthcare professional.</p></div>
+        <div class="notice"><span>ⓘ</span><p>This tracker is a personal reminder tool. Always follow your clinician's instructions. It does not prescribe or change treatment.</p></div>
+        <div class="two-column">
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">PERSONAL TRACKER</p><h2>Medication details</h2></div><span class="panel-icon">✚</span></div>
+            <form id="medicationForm" class="form-stack">
+              <label>Medication name<input id="medName" type="text" placeholder="Enter medication name" required></label>
+              <div class="form-row"><label>Units received<input id="medQuantity" type="number" min="1" placeholder="e.g. 60" required></label><label>Units per day<input id="medDaily" type="number" min="0.1" step="0.1" placeholder="As prescribed" required></label></div>
+              <label>Date received<input id="medStart" type="date" required></label>
+              <label>Reminder time<input id="medTime" type="time"></label>
+              <button class="button button-primary" type="submit">Save medication details</button>
+              <p class="form-feedback" id="medFeedback" role="status"></p>
+            </form>
+          </article>
+          <article class="panel supply-panel"><p class="eyebrow">SUPPLY ESTIMATE</p><h2>Your medication supply</h2><div class="supply-number" id="supplyDays">—<small>days</small></div><p class="muted" id="supplyMessage">Add your medication details to see an estimate.</p><div class="progress-track"><span id="supplyProgress"></span></div><div class="supply-foot"><span>Estimated supply</span><strong id="supplyQuantity">Not set</strong></div><div class="notice small-notice"><span>!</span><p>Plan refills early with your clinic. This estimate assumes the daily quantity you entered stays unchanged.</p></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="appointments">
+        <div class="page-intro"><p class="eyebrow">CARE PLANNING</p><h1>Appointments</h1><p class="muted">Keep confirmed visits and follow-up plans together.</p></div>
+        <div class="two-column">
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">YOUR CALENDAR</p><h2>Add an appointment</h2></div><span class="panel-icon">▦</span></div>
+            <form id="appointmentForm" class="form-stack"><label>Facility name<input id="facilityName" type="text" placeholder="Enter clinic or health facility" required></label><div class="form-row"><label>Date<input id="appointmentDate" type="date" required></label><label>Time<input id="appointmentTime" type="time"></label></div><label>Notes (optional)<textarea id="appointmentNotes" rows="3" placeholder="Anything you want to remember"></textarea></label><button class="button button-primary" type="submit">Save appointment</button><p class="form-feedback" id="appointmentFeedback" role="status"></p></form>
+          </article>
+          <article class="panel"><p class="eyebrow">UPCOMING VISITS</p><h2>Your appointments</h2><div id="appointmentList" class="list-empty">Your saved appointments will appear here.</div></article>
+        </div>
+      </section>
+
+      <section class="page" id="insights">
+        <div class="page-intro"><p class="eyebrow">LEARN & FEEL SUPPORTED</p><h1>Health insights</h1><p class="muted">Clear, practical health education for everyday life.</p></div>
+        <div class="insight-grid">
+          <article class="insight-card"><div class="insight-art nutrition">🥬</div><div class="insight-body"><span class="tiny-tag">NUTRITION</span><h3>Eating well on a budget</h3><p>Explore balanced meal ideas using locally available foods such as beans, greens, groundnuts and seasonal vegetables.</p><span class="read-label">Educational guide · 4 min read</span></div></article>
+          <article class="insight-card"><div class="insight-art wellbeing">♡</div><div class="insight-body"><span class="tiny-tag">WELLBEING</span><h3>Looking after your emotional health</h3><p>Finding trusted support, making time for yourself and talking with a counsellor can all be part of wellbeing.</p><span class="read-label">Educational guide · 3 min read</span></div></article>
+          <article class="insight-card"><div class="insight-art maternal">✿</div><div class="insight-body"><span class="tiny-tag">MATERNAL HEALTH</span><h3>Planning pregnancy and care</h3><p>Qualified healthcare workers can guide treatment, antenatal care, delivery planning and infant follow-up.</p><span class="read-label">Clinician-reviewed content required</span></div></article>
+        </div>
+        <div class="notice"><span>ⓘ</span><p>These are introductory education topics, not individual medical advice. Clinical content must be reviewed and approved by qualified healthcare professionals before publication.</p></div>
+      </section>
+
+      <section class="page" id="facilities">
+        <div class="page-intro"><p class="eyebrow">ACCESS TO CARE</p><h1>Find care</h1><p class="muted">Keep useful facility details close, including when you are offline.</p></div>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">SAVED DIRECTORY</p><h2>Healthcare facilities</h2></div><span class="panel-icon">⌖</span></div><div class="notice"><span>ⓘ</span><p>Facility details shown in this starter project are placeholders. Verify services, opening hours and contact details with each facility before relying on them.</p></div><div class="facility-placeholder"><div class="facility-symbol">⌖</div><div><strong>Your facility directory will appear here</strong><p>In the next stage, we'll connect a verified facility list and location services.</p></div></div></article>
+      </section>
+
+      <section class="page" id="settings">
+        <div class="page-intro"><p class="eyebrow">MAKE IT YOURS</p><h1>Settings & accessibility</h1><p class="muted">Choose how My life diaries looks and communicates with you.</p></div>
+        <div class="settings-grid">
+          <article class="panel"><p class="eyebrow">DISPLAY</p><h2>Reading preferences</h2><label class="setting-row"><span><strong>Larger text</strong><small>Increase text size across the app</small></span><input type="checkbox" id="largeText"></label><label class="setting-row"><span><strong>High contrast</strong><small>Increase visual contrast</small></span><input type="checkbox" id="highContrast"></label></article>
+          <article class="panel"><p class="eyebrow">AUDIO & PRIVACY</p><h2>Accessibility tools</h2><label class="setting-row"><span><strong>Read page aloud</strong><small>Uses your device's available speech voice</small></span><button class="button button-outline button-small" id="readPage">Read aloud</button></label><label class="setting-row"><span><strong>Discreet reminders</strong><small>Use neutral reminder wording</small></span><input type="checkbox" id="discreet" checked></label></article>
+        </div>
+        <div class="notice"><span>♢</span><p>For screen-reader support, use your device's built-in accessibility service, such as Android TalkBack. All controls in this starter interface are labelled for assistive technology.</p></div>
+      </section>
+
+      <footer class="footer"><span>My life diaries</span><span>Private care support · Prototype</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
