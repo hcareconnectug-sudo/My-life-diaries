@@ -36,10 +36,29 @@
       </label>
 
       <label>
-        Password
-        <input id="authPassword" type="password"
-          autocomplete="current-password" minlength="8" required>
-      </label>
+  Password
+  <div class="password-field">
+    <input
+      id="authPassword"
+      type="password"
+      autocomplete="current-password"
+      minlength="8"
+      required
+    >
+    <button
+      type="button"
+      class="password-toggle"
+      id="togglePassword"
+      aria-label="Show password"
+    >
+      Show
+    </button>
+  </div>
+</label>
+
+<p class="forgot-password-row" id="forgotPasswordRow">
+  <a href="#" id="forgotPasswordLink">Forgot password?</a>
+</p>
 
       <button class="button button-primary" id="authSubmit" type="submit">
         Sign in
@@ -47,6 +66,33 @@
 
       <p id="authFeedback" class="form-feedback" role="status"></p>
     </form>
+
+    <form id="forgotPasswordForm" class="form-stack" hidden>
+  <label>
+    Registered email address
+    <input
+      id="resetEmail"
+      type="email"
+      autocomplete="email"
+      placeholder="Enter your email address"
+      required
+    >
+  </label>
+
+  <button class="button button-primary" type="submit">
+    Send reset link
+  </button>
+
+  <p id="resetFeedback" class="form-feedback" role="status"></p>
+
+  <button
+    type="button"
+    class="text-button"
+    id="backToLogin"
+  >
+    ← Back to login
+  </button>
+</form>
 
     <p class="auth-privacy">
       Your account is private. Never share your password with anyone.
@@ -164,5 +210,6 @@
   <script src="js/supabase-client.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/password-recovery.js"></script>
 </body>
 </html>
