@@ -24,48 +24,93 @@
       <button type="button" id="registerTab" class="auth-tab">Create account</button>
     </div>
 
-    <form id="authForm" class="form-stack">
-      <label id="fullNameField" hidden>
-        Full name
-        <input id="authFullName" type="text" autocomplete="name">
-      </label>
+    
+<div class="account-type-selector" id="accountTypeSelector">
+  <button type="button" class="account-type active" data-account="patient">
+    Patient
+  </button>
+  <button type="button" class="account-type" data-account="doctor">
+    Doctor
+  </button>
+</div>
 
-      <label>
-        Email address
-        <input id="authEmail" type="email" autocomplete="email" required>
-      </label>
+<form id="authForm" class="form-stack">
 
-      <label>
-  Password
-  <div class="password-field">
+    <label id="fullNameField" hidden>
+    Full name
+    <input id="authFullName" type="text" autocomplete="name">
+  </label>
+
+  <label id="patientNumberField">
+    Patient identification number
     <input
-      id="authPassword"
-      type="password"
-      autocomplete="current-password"
-      minlength="8"
+      id="patientNumber"
+      type="text"
+      placeholder="Enter your unique patient number"
+      autocomplete="username"
       required
     >
-    <button
-      type="button"
-      class="password-toggle"
-      id="togglePassword"
-      aria-label="Show password"
+  </label>
+
+  <label id="doctorEmailField" hidden>
+    Gmail address
+    <input
+      id="authEmail"
+      type="email"
+      placeholder="Enter your registered Gmail address"
+      autocomplete="username"
     >
-      Show
-    </button>
-  </div>
-</label>
+  </label>
 
-<p class="forgot-password-row" id="forgotPasswordRow">
-  <a href="#" id="forgotPasswordLink">Forgot password?</a>
-</p>
+  <label>
+    Password
+    <div class="password-field">
+      <input
+        id="authPassword"
+        type="password"
+        autocomplete="current-password"
+        minlength="8"
+        required
+      >
 
-      <button class="button button-primary" id="authSubmit" type="submit">
-        Sign in
+      <button
+        type="button"
+        id="togglePassword"
+        class="password-toggle"
+        aria-label="Show password"
+      >
+        <svg class="eye-open" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round"
+             stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+
+        <svg class="eye-closed" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round"
+             stroke-linejoin="round" aria-hidden="true">
+          <path d="m3 3 18 18"/>
+          <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+          <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a14 14 0 0 1-3.1 3.9"/>
+          <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.5 10.5 0 0 0 4-.8"/>
+        </svg>
       </button>
+    </div>
+  </label>
 
-      <p id="authFeedback" class="form-feedback" role="status"></p>
-    </form>
+  <p class="forgot-password-row" id="forgotPasswordRow">
+    <a href="#" id="forgotPasswordLink">Forgot password?</a>
+  </p>
+
+  <button class="button button-primary" id="authSubmit" type="submit">
+    Sign in
+  </button>
+
+  <p id="authFeedback" class="form-feedback" role="status"></p>
+</form>
+
 
     <form id="forgotPasswordForm" class="form-stack" hidden>
   <label>
@@ -134,6 +179,24 @@
           <div class="hero-copy"><span class="hero-kicker">YOUR DAILY CHECK-IN</span><h2>Small steps.<br>Stronger days.</h2><p>Keep your routine on track, one day at a time. Your care journey is personal, and we're here to support it.</p><button class="button button-light" data-go="medication">View my routine <span>→</span></button></div>
           <div class="hero-art" aria-hidden="true"><div class="art-circle circle-one"></div><div class="art-circle circle-two"></div><div class="art-cross">＋</div><div class="art-heart">♡</div></div>
         </div>
+
+        <!-- PATIENT IDENTIFICATION NUMBER -->
+<article class="panel patient-id-card" id="patientIdCard" hidden>
+  <div class="panel-heading">
+    <div>
+      <p class="eyebrow">YOUR ACCOUNT IDENTIFICATION</p>
+      <h2>Your patient number</h2>
+    </div>
+    <span class="panel-icon">✚</span>
+  </div>
+
+  <h2 id="patientIdValue">Loading...</h2>
+
+  <p class="muted">
+    This is your unique My Life Diaries identification number.
+    Keep it safe. You will use it whenever you log in.
+  </p>
+</article>
 
         <div class="section-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Your care overview</h2></div><span class="date-chip">Today · 11 Dec</span></div>
         <div class="stat-grid">

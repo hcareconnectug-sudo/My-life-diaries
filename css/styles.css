@@ -70,6 +70,7 @@
   }
 }
 
+
 .password-field {
   position: relative;
   display: flex;
@@ -78,18 +79,67 @@
 
 .password-field input {
   width: 100%;
-  padding-right: 65px;
+  padding-right: 48px;
 }
 
 .password-toggle {
   position: absolute;
   right: 12px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
   border: none;
   background: transparent;
   color: #087f8c;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.password-toggle svg {
+  width: 21px;
+  height: 21px;
+}
+
+.password-toggle .eye-closed {
+  display: none;
+}
+
+.password-toggle.password-visible .eye-open {
+  display: none;
+}
+
+.password-toggle.password-visible .eye-closed {
+  display: block;
+}
+
+.account-type-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 5px;
+  background: #f1f6f6;
+  border-radius: 11px;
+  margin: 22px 0;
+}
+
+.account-type {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #718080;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 }
+
+.account-type.active {
+  background: white;
+  color: #087f8c;
+  box-shadow: 0 2px 8px rgba(20, 60, 70, 0.08);
+}
+
 
 .forgot-password-row {
   text-align: right;
@@ -109,4 +159,17 @@
 
 [hidden] {
   display: none !important;
+}
+
+.patient-id-card {
+  margin-bottom: 24px;
+  border-left: 4px solid #087f8c;
+}
+
+.patient-id-card #patientIdValue {
+  color: #087f8c;
+  font-size: 28px;
+  letter-spacing: 1px;
+  margin: 12px 0;
+  font-weight: 700;
 }
